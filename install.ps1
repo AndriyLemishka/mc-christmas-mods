@@ -4,7 +4,7 @@
 #   irm https://raw.githubusercontent.com/AndriyLemishka/mc-christmas-mods/main/install.ps1 | iex
 # ============================================================
 param(
-    [string]$ZipUrl = "https://github.com/AndriyLemishka/mc-christmas-mods/releases/latest/download/client_mods.zip",
+    [string]$ZipUrl = "https://github.com/AndriyLemishka/mc-christmas-mods/releases/latest/download/client_mods_optimized.zip",
     [string]$McDir  = "$env:APPDATA\.minecraft"
 )
 
@@ -15,11 +15,15 @@ $TmpZip  = Join-Path $env:TEMP "mc_christmas_client_mods.zip"
 Write-Host "=== Minecraft Forge 1.19.2 Mods Installer ===" -ForegroundColor Cyan
 Write-Host "Target folder: $ModsDir"
 
+# 1. Download FIRST so existing mods are never moved if download fails
+Write-Host "Downloading mods from GitHub Release..." -ForegroundColor Yellow
+Invoke-WebRequest -Uri $ZipUrl -OutFile $TmpZip -UseBasicParsing
+
 if (-not (Test-Path $ModsDir)) {
     New-Item -ItemType Directory -Force -Path $ModsDir | Out-Null
 }
 
-# Backup existing jars if folder is not empty
+# 2. Backup existing jars only AFTER successful download
 $Existing = Get-ChildItem -Path $ModsDir -Filter "*.jar" -ErrorAction SilentlyContinue
 if ($Existing.Count -gt 0) {
     $Stamp = Get-Date -Format "yyyyMMdd_HHmmss"
@@ -29,9 +33,7 @@ if ($Existing.Count -gt 0) {
     Write-Host "Old mods backed up to: $BackupDir" -ForegroundColor DarkGray
 }
 
-Write-Host "Downloading client_mods.zip from GitHub Release..." -ForegroundColor Yellow
-Invoke-WebRequest -Uri $ZipUrl -OutFile $TmpZip -UseBasicParsing
-
+# 3. Extract downloaded mods
 Write-Host "Extracting mods into $ModsDir ..." -ForegroundColor Green
 Expand-Archive -Path $TmpZip -DestinationPath $ModsDir -Force
 Remove-Item -Force $TmpZip
