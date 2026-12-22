@@ -54,6 +54,7 @@ Write-Host "Extracting mods into $ModsDir ..." -ForegroundColor Green
 Expand-Archive -Path $TmpBase -DestinationPath $ModsDir -Force
 Expand-Archive -Path $TmpBoss -DestinationPath $ModsDir -Force
 Expand-Archive -Path $TmpEcon -DestinationPath $ModsDir -Force
+Remove-Item (Join-Path $ModsDir "OptiFine*.jar") -Force -ErrorAction SilentlyContinue
 Remove-Item -Force $TmpBase, $TmpBoss, $TmpEcon
 
 $Count = (Get-ChildItem -Path $ModsDir -Filter "*.jar").Count
