@@ -58,6 +58,9 @@ Remove-Item (Join-Path $ModsDir "OptiFine*.jar") -Force -ErrorAction SilentlyCon
 $RpDir = Join-Path $McDir "resourcepacks"
 if (-not (Test-Path $RpDir)) { New-Item -ItemType Directory -Force -Path $RpDir | Out-Null }
 Invoke-WebRequest -Uri "https://github.com/AndriyLemishka/mc-christmas-mods/releases/download/v2.0-rpg/ModGuide_UA_RU_v1.zip" -OutFile (Join-Path $RpDir "ModGuide_UA_RU_v1.zip") -UseBasicParsing
+$IpnCfgDir = Join-Path $McDir "config\inventoryprofilesnext"
+if (-not (Test-Path $IpnCfgDir)) { New-Item -ItemType Directory -Force -Path $IpnCfgDir | Out-Null }
+'{"ModSettings":{"first_run":false,"enable_profiles":false,"enable_profiles_ui":false},"GuiSettings":{"enable_profiles_ui":false}}' | Set-Content (Join-Path $IpnCfgDir "inventoryprofiles.json") -Encoding UTF8
 Remove-Item -Force $TmpBase, $TmpBoss, $TmpEcon
 
 $Count = (Get-ChildItem -Path $ModsDir -Filter "*.jar").Count
