@@ -55,6 +55,9 @@ Expand-Archive -Path $TmpBase -DestinationPath $ModsDir -Force
 Expand-Archive -Path $TmpBoss -DestinationPath $ModsDir -Force
 Expand-Archive -Path $TmpEcon -DestinationPath $ModsDir -Force
 Remove-Item (Join-Path $ModsDir "OptiFine*.jar") -Force -ErrorAction SilentlyContinue
+$RpDir = Join-Path $McDir "resourcepacks"
+if (-not (Test-Path $RpDir)) { New-Item -ItemType Directory -Force -Path $RpDir | Out-Null }
+Invoke-WebRequest -Uri "https://github.com/AndriyLemishka/mc-christmas-mods/releases/download/v2.0-rpg/ModGuide_UA_RU_v1.zip" -OutFile (Join-Path $RpDir "ModGuide_UA_RU_v1.zip") -UseBasicParsing
 Remove-Item -Force $TmpBase, $TmpBoss, $TmpEcon
 
 $Count = (Get-ChildItem -Path $ModsDir -Filter "*.jar").Count
