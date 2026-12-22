@@ -13,9 +13,9 @@ $ErrorActionPreference = "Stop"
 $ModsDir = Join-Path $McDir "mods"
 
 $BaseZipUrl = if ($Standard) {
-    "https://github.com/AndriyLemishka/mc-christmas-mods/releases/latest/download/client_mods_standard.zip"
+    "https://github.com/AndriyLemishka/mc-christmas-mods/releases/download/v1.2/client_mods_standard.zip"
 } else {
-    "https://github.com/AndriyLemishka/mc-christmas-mods/releases/latest/download/client_mods_optimized.zip"
+    "https://github.com/AndriyLemishka/mc-christmas-mods/releases/download/v1.2/client_mods_optimized.zip"
 }
 $BossZipUrl = "https://github.com/AndriyLemishka/mc-christmas-mods/releases/download/v2.0-rpg/rpg_cataclysm_boss.zip"
 $EconZipUrl = "https://github.com/AndriyLemishka/mc-christmas-mods/releases/download/v2.0-rpg/rpg_economy_quests.zip"
@@ -61,3 +61,4 @@ Write-Host ""
 Write-Host "=== DONE! Installed $Count mods (RPG + Cataclysm) ===" -ForegroundColor Cyan
 Write-Host "1. Open TLauncher and select: Forge 1.19.2"
 Write-Host "2. Multiplayer -> Add Server -> 91.197.6.16:29282"
+
