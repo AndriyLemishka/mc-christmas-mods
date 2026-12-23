@@ -9,8 +9,10 @@ param(
 
 $ErrorActionPreference = "Stop"
 $ModsDir = Join-Path $McDir "mods"
-$ZipUrl  = "https://github.com/AndriyLemishka/mc-christmas-mods/releases/download/v3.0-horror/client_mods_horror.zip"
-$TmpZip  = Join-Path $env:TEMP "client_mods_horror.zip"
+$Urls = @(
+    "https://github.com/AndriyLemishka/mc-christmas-mods/releases/download/v3.0-horror/client_mods_horror_base.zip",
+    "https://github.com/AndriyLemishka/mc-christmas-mods/releases/download/v3.0-horror/client_mods_horror_pack.zip"
+)
 
 Write-Host "=== Minecraft Forge 1.19.2 HORROR EDITION Installer ===" -ForegroundColor Red
 
@@ -28,12 +30,15 @@ if ($Existing.Count -gt 0) {
     Write-Host "Old mods backed up to: $BackupDir" -ForegroundColor DarkGray
 }
 
-Write-Host "Downloading Horror modpack (28 mods: Horror + Max FPS + Xaero Map)..." -ForegroundColor Yellow
-Invoke-WebRequest -Uri $ZipUrl -OutFile $TmpZip -UseBasicParsing
-
-Write-Host "Extracting mods to $ModsDir ..." -ForegroundColor Green
-Expand-Archive -Path $TmpZip -DestinationPath $ModsDir -Force
-Remove-Item $TmpZip -Force -ErrorAction SilentlyContinue
+$Idx = 0
+foreach ($Url in $Urls) {
+    $Idx++
+    $TmpZip = Join-Path $env:TEMP "horror_part_$Idx.zip"
+    Write-Host "[$Idx/2] Downloading $(Split-Path $Url -Leaf)..." -ForegroundColor Yellow
+    Invoke-WebRequest -Uri $Url -OutFile $TmpZip -UseBasicParsing
+    Expand-Archive -Path $TmpZip -DestinationPath $ModsDir -Force
+    Remove-Item $TmpZip -Force -ErrorAction SilentlyContinue
+}
 
 $Installed = (Get-ChildItem -Path $ModsDir -Filter "*.jar").Count
 Write-Host ""
